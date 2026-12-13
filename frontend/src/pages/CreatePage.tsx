@@ -10,8 +10,11 @@ import {
 } from "@chakra-ui/react";
 import { useState } from "react";
 import { useProductStore } from "../store/product";
+import { useNavigate } from "react-router-dom";
 
 const CreatePage = () => {
+  const navigate = useNavigate();
+
   const [newProduct, setNewProduct] = useState({
     name: "",
     price: "",
@@ -39,6 +42,8 @@ const CreatePage = () => {
         image: "",
       });
     }
+
+    navigate("/");
   };
 
   return (
